@@ -1,0 +1,23 @@
+TEST DISC - ARCHIVOS DE LA APP
+================================
+
+Qué hay en esta carpeta
+- index.html           El cuestionario que llenan los trabajadores (es el enlace que compartes).
+- admin.html           El panel privado de resultados (solo tú, con correo y contraseña). Se abre agregando /admin al enlace.
+- config.js            Aquí pegas los 2 datos de tu proyecto de Supabase. ES EL ÚNICO ARCHIVO QUE EDITAS.
+- 1-base-de-datos.sql  Código para crear la tabla y las reglas de seguridad en Supabase.
+- vercel.json          Hace que /admin funcione en Vercel. No lo toques.
+
+Pasos resumidos
+1) En Supabase: SQL Editor > New query > pega el contenido de 1-base-de-datos.sql > Run.
+2) En Supabase: Authentication > Users > Add user (tu correo y contraseña, marca Auto Confirm User).
+   Luego desactiva "Allow new users to sign up" para que nadie más pueda crear cuentas.
+3) En Supabase: Settings > API Keys. Copia la "Project URL" y la clave PÚBLICA (publishable o anon).
+4) Abre config.js con el Bloc de notas, pega esos dos datos entre las comillas y guarda.
+   NUNCA pegues la clave "secret" ni "service_role".
+5) Sube la carpeta a tu sitio (Vercel u otro). Prueba: llena una encuesta y revisa /admin.
+
+Seguridad
+- Los trabajadores solo pueden ENVIAR respuestas. No pueden leer las de nadie.
+- Solo quien inicia sesión en /admin (tú) puede leer y borrar resultados.
+- La clave pública en config.js es pública por diseño; lo que protege los datos son las reglas del archivo .sql.
